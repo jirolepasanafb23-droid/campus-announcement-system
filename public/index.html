@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Login | Campus Announcement System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="app-container login-container">
+
+        <header class="login-header">
+
+            <div class="school-logo">
+                <img src="logo.png">
+            </div>
+
+            <h1>
+                Campus Announcement<br>
+                System
+            </h1>
+
+            <p class="subtitle">
+                Log in with your school account
+            </p>
+
+        </header>
+
+        <form id="loginForm" class="login-form">
+
+            <div class="form-group">
+
+                <label for="schoolId">
+                    Email / School ID
+                </label>
+
+                <input
+                    type="text"
+                    id="schoolId"
+                    name="schoolId"
+                    placeholder="Enter your email or school ID"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="toggle-password"
+                        aria-label="Show password"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="forgot-password">
+
+                <a href="#" id="forgotPassword">
+                    Forgot password?
+                </a>
+
+            </div>
+
+            <p
+                id="loginMessage"
+                class="form-message"
+                role="alert"
+                aria-live="polite"
+            ></p>
+
+            <button
+                type="submit"
+                class="btn btn-outline login-button"
+            >
+                Log in
+            </button>
+
+        </form>
+
+        <footer class="login-footer">
+
+            <p>
+                Don't have an account?
+                <a href="signup.html">Sign up</a>
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>

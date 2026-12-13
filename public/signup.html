@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Sign Up | Campus Announcement System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="app-container login-container">
+
+        <header class="login-header">
+
+            <div class="school-logo">
+                <img src="logo.png">
+            </div>
+
+            <h1>
+                Campus Announcement<br>
+                System
+            </h1>
+
+            <p class="subtitle">
+                Create your school account
+            </p>
+
+        </header>
+
+        <form id="signupForm" class="login-form">
+
+            <div class="form-group">
+
+                <label for="fullName">
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="schoolId">
+                    School ID
+                </label>
+
+                <input
+                    type="text"
+                    id="schoolId"
+                    name="schoolId"
+                    placeholder="Enter your school ID"
+                    autocomplete="username"
+                    maxlength="30"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    maxlength="150"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="role">
+                    Role
+                </label>
+
+                <select id="role" name="role">
+                    <option value="Student">Student</option>
+                    <option value="Professor">Professor</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Registrar">Registrar</option>
+                </select>
+
+            </div>
+
+            <div class="form-group" id="courseGroup">
+
+                <label for="course">
+                    Course
+                </label>
+
+                <select id="course" name="course">
+                </select>
+
+            </div>
+
+            <div class="form-group" id="sectionGroup">
+
+                <label for="section">
+                    Section
+                </label>
+
+                <select id="section" name="section" disabled>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="new-password"
+                        maxlength="72"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="toggle-password"
+                        aria-label="Show password"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    maxlength="72"
+                    required
+                >
+
+            </div>
+
+            <p
+                id="signupMessage"
+                class="form-message"
+                role="alert"
+                aria-live="polite"
+            ></p>
+
+            <button
+                type="submit"
+                id="signupButton"
+                class="btn btn-outline login-button"
+            >
+                Sign up
+            </button>
+
+        </form>
+
+        <footer class="login-footer">
+
+            <p>
+                Already have an account?
+                <a href="index.html">Log in</a>
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/signup.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Post Announcement | Campus Announcement System
+    </title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <main class="app-container post-container">
+
+        <header class="post-header">
+
+            <a
+                href="feed.html"
+                class="back-button"
+                aria-label="Back to announcements"
+            >
+                &larr;
+            </a>
+
+            <h1 class="page-title">
+                Post announcement
+            </h1>
+
+        </header>
+
+        <form
+            id="postAnnouncementForm"
+            class="post-form"
+            novalidate
+        >
+
+            <div class="form-group">
+
+                <label for="announcementTitle">
+                    Title
+                </label>
+
+                <input
+                    type="text"
+                    id="announcementTitle"
+                    name="announcementTitle"
+                    placeholder="Enter announcement title"
+                    maxlength="150"
+                    required
+                >
+
+                <p
+                    id="titleError"
+                    class="field-error"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="announcementMessage">
+                    Message
+                </label>
+
+                <textarea
+                    id="announcementMessage"
+                    name="announcementMessage"
+                    class="announcement-textarea"
+                    placeholder="Write your announcement here"
+                    rows="7"
+                    maxlength="3000"
+                    required
+                ></textarea>
+
+                <p
+                    id="messageError"
+                    class="field-error"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+            <fieldset class="category-fieldset">
+
+                <legend>
+                    Category
+                </legend>
+
+                <div class="category-options">
+
+                    <label class="category-option">
+
+                        <input
+                            type="radio"
+                            name="category"
+                            value="General"
+                            checked
+                        >
+
+                        <span class="category-label">
+                            General
+                        </span>
+
+                    </label>
+
+                    <label class="category-option">
+
+                        <input
+                            type="radio"
+                            name="category"
+                            value="Schedule Change"
+                        >
+
+                        <span class="category-label">
+                            Schedule change
+                        </span>
+
+                    </label>
+
+                    <label class="category-option">
+
+                        <input
+                            type="radio"
+                            name="category"
+                            value="Urgent"
+                        >
+
+                        <span class="category-label">
+                            Urgent
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <p
+                    id="categoryError"
+                    class="field-error"
+                    aria-live="polite"
+                ></p>
+
+            </fieldset>
+
+            <div class="form-group">
+
+                <label for="targetSection">
+                    Send to
+                </label>
+
+                <select
+                    id="targetSection"
+                    name="targetSection"
+                    required
+                >
+
+                    <option value="">
+                        Select a section
+                    </option>
+
+                </select>
+
+                <p
+                    id="sectionError"
+                    class="field-error"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+            <div class="checkbox-group">
+
+                <label
+                    for="sendToAll"
+                    class="checkbox-label"
+                >
+
+                    <input
+                        type="checkbox"
+                        id="sendToAll"
+                        name="sendToAll"
+                    >
+
+                    <span>
+                        Send to all sections
+                    </span>
+
+                </label>
+
+            </div>
+
+            <div
+                id="postMessage"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    id="cancelPostButton"
+                    class="btn btn-outline"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    id="publishButton"
+                    class="btn btn-dark"
+                >
+                    Publish
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="js/data.js"></script>
+
+    <script src="js/auth.js"></script>
+
+    <script src="js/notifications.js"></script>
+
+    <script src="js/post.js"></script>
+
+</body>
+
+</html>

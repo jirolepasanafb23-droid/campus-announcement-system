@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Alerts | Campus Announcement System
+    </title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <main class="app-container alerts-container">
+
+        <header class="dashboard-header">
+
+            <div class="header-top">
+
+                <h1 class="page-title">
+                    Alerts
+                </h1>
+
+                <div class="header-actions">
+
+                    <a
+                        href="alerts.html"
+                        class="icon-button notification-button"
+                        aria-label="View notifications"
+                    >
+
+                        <span
+                            class="notification-icon"
+                            aria-hidden="true"
+                        >
+                            &#128276;
+                        </span>
+
+                        <span
+                            id="notificationCount"
+                            class="notification-badge"
+                            hidden
+                        >
+                            0
+                        </span>
+
+                    </a>
+
+                    <a
+                        href="feed.html"
+                        class="icon-button"
+                        aria-label="Back to announcements"
+                    >
+                        &#8592;
+                    </a>
+
+                </div>
+
+            </div>
+
+            <p class="page-description">
+                Stay updated with announcements
+                and schedule changes.
+            </p>
+
+        </header>
+
+        <section class="alerts-information">
+
+            <div class="info-card">
+
+                <h2>
+                    Your Notifications
+                </h2>
+
+                <p>
+                    New announcements intended for
+                    your section or all sections
+                    will appear here.
+                </p>
+
+
+            </div>
+
+        </section>
+
+        <section class="notification-summary">
+
+            <div class="summary-content">
+
+                <div class="summary-text">
+
+                    <h2>
+                        Notifications
+                    </h2>
+
+                    <p id="unreadSummary">
+                        Checking notifications...
+                    </p>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="markAllReadButton"
+                    class="btn btn-outline btn-small"
+                >
+                    Mark All as Read
+                </button>
+
+            </div>
+
+        </section>
+
+        <section
+            class="filter-section"
+            aria-label="Notification filters"
+        >
+
+            <div class="filter-buttons">
+
+                <button
+                    type="button"
+                    class="alert-filter-btn active"
+                    data-filter="All"
+                    aria-pressed="true"
+                >
+                    All
+                </button>
+
+                <button
+                    type="button"
+                    class="alert-filter-btn"
+                    data-filter="Unread"
+                    aria-pressed="false"
+                >
+                    Unread
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="alerts-list-section">
+
+            <div class="section-heading">
+
+                <h2>
+                    Recent Alerts
+                </h2>
+
+                <span
+                    id="alertResultCount"
+                    class="result-count"
+                >
+                    0 alerts
+                </span>
+
+            </div>
+
+            <div
+                id="notificationList"
+                class="notification-list"
+                aria-live="polite"
+            >
+
+                <p class="loading-message">
+                    Loading notifications...
+                </p>
+
+            </div>
+
+            <div
+                id="alertsEmptyState"
+                class="empty-state"
+                hidden
+            >
+
+                <h3>
+                    No notifications found
+                </h3>
+
+                <p>
+                    You do not have any notifications
+                    matching the selected filter.
+                </p>
+
+            </div>
+
+        </section>
+
+        <dialog
+            id="alertAnnouncementModal"
+            class="announcement-modal"
+            aria-labelledby="alertModalTitle"
+        >
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h2 id="alertModalTitle">
+                        Announcement Details
+                    </h2>
+
+                    <button
+                        type="button"
+                        id="closeAlertModalButton"
+                        class="modal-close-button"
+                        aria-label="Close announcement"
+                    >
+                        &times;
+                    </button>
+
+                </div>
+
+                <p
+                    id="alertModalCategory"
+                    class="modal-category"
+                ></p>
+
+                <h3 id="alertModalAnnouncementTitle">
+                </h3>
+
+                <p
+                    id="alertModalPostedBy"
+                    class="modal-meta"
+                ></p>
+
+                <p
+                    id="alertModalTarget"
+                    class="modal-meta"
+                ></p>
+
+                <p
+                    id="alertModalDate"
+                    class="modal-meta"
+                ></p>
+
+                <hr>
+
+                <div
+                    id="alertModalMessage"
+                    class="modal-message"
+                ></div>
+
+                <button
+                    type="button"
+                    id="alertModalDoneButton"
+                    class="btn btn-dark"
+                >
+                    Done
+                </button>
+
+            </div>
+
+        </dialog>
+
+        <nav
+            class="bottom-navigation"
+            aria-label="Main navigation"
+        >
+
+            <a
+                href="feed.html"
+                class="nav-item"
+            >
+
+                <span
+                    class="nav-icon"
+                    aria-hidden="true"
+                >
+                    &#9776;
+                </span>
+
+                <span class="nav-label">
+                    Feed
+                </span>
+
+            </a>
+
+            <a
+                href="archive.html"
+                class="nav-item"
+            >
+
+                <span
+                    class="nav-icon"
+                    aria-hidden="true"
+                >
+                    &#9635;
+                </span>
+
+                <span class="nav-label">
+                    Archive
+                </span>
+
+            </a>
+
+            <a
+                href="alerts.html"
+                class="nav-item active"
+                aria-current="page"
+            >
+
+                <span
+                    class="nav-icon"
+                    aria-hidden="true"
+                >
+                    &#9831;
+                </span>
+
+                <span class="nav-label">
+                    Alerts
+                </span>
+
+            </a>
+
+        </nav>
+
+    </main>
+
+    <script src="js/data.js"></script>
+
+    <script src="js/auth.js"></script>
+
+    <script src="js/feed.js"></script>
+
+    <script src="js/notifications.js"></script>
+
+</body>
+
+</html>
